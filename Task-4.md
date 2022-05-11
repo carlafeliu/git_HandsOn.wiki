@@ -1,2 +1,2 @@
-Exercici 1
+Exercici 1. 
 `cd uhjkl`
