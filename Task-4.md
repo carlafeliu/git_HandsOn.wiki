@@ -8,5 +8,7 @@ First we need run the docker container and prepare directories
 `git clone https://github.com/bborsari/epigenomics_uvic`
 
 Create the folders needed for the storage of the different files:
-``cd epigenomics_uvic
-mkdir ATAC-seq``
+
+`cd epigenomics_uvic`
+
+`mkdir ATAC-seq`
