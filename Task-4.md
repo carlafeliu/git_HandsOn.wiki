@@ -3,12 +3,10 @@
 
 First we need run the docker container and prepare directories
 
-`sudo docker run -v $PWD:$PWD -w $PWD --rm -it dgarrimar/epigenomics_course`
-
-`git clone https://github.com/bborsari/epigenomics_uvic`
+> `sudo docker run -v $PWD:$PWD -w $PWD --rm -it dgarrimar/epigenomics_course.   
+> git clone https://github.com/bborsari/epigenomics_uvic`
 
 Create the folders needed for the storage of the different files:
 
-`cd epigenomics_uvic`
-
-`mkdir ATAC-seq`
+>`cd epigenomics_uvic`
+> `mkdir ATAC-seq`
