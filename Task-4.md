@@ -28,7 +28,7 @@ Get link metadata and search for each field. See the header.
 
 head -1 metadata.tsv | awk 'BEGIN{FS=OFS="\t"}{for (i=1;i<=NF;i++){print $i, i}}'</code></pre>
 
-### Download peak calling
+Download peak calling
 <pre><code> grep -F ATAC-seq metadata.tsv |\
 grep -F "bigBed_narrowPeak" |\
 grep -F "pseudoreplicated_peaks" |\
@@ -45,7 +45,7 @@ while read filename; do
   wget -P data/bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"
 done </code></pre>
 
-### Check the integrity of the downloaded files using md5sum:
+Check the integrity of the downloaded files using md5sum:
 
 <pre><code> ../bin/selectRows.sh <(cut -f1 analyses/bigBed.peaks.ids.txt) metadata.tsv | cut -f1,46 > data/bigBed.files/md5sum.txt
 
@@ -58,7 +58,7 @@ mv tmp data/bigBed.files/md5sum.txt
 
 awk '$2!=$3' data/bigBed.files/md5sum.txt</code></pre>
 
-### Aggregation plot
+Annotation
 
 <pre><code>wget -P annotation "https://www.encodeproject.org/files/gencode.v24.primary_assembly.annotation/@@download/gencode.v24.primary_assembly.annotation.gtf.gz"
 
