@@ -65,7 +65,24 @@ awk '$2!=$3' data/bigBed.files/md5sum.txt</code></pre>
 #uncompress the file
 gunzip annotation/gencode.v24.primary_assembly.annotation.gtf.gz</code></pre>
 
-Despres:
+* Retrieve gene body coordinates of protein-coding genes (chr,start,end,strand)
+* Remove mitochondrial genes (i.e. those located on chrM)
+* Move from a 1-based to a 0-based coordinate system. 
+
+<pre><code>awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |\
+grep -F "protein_coding" |\
+cut -d ";" -f1 |\
+awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |\
+sed 's/\"//g' |\
+awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24.protein.coding.gene.body.bed</code></pre>
+
+## For each tissue, run an intersection analysis using BEDtools: report
+### 1) The number of peaks that intersect promoter regions
+
+Retrieve genes with peaks at the promoter region in each tissue:
+
+Get from the repository all the TSS and put it in a file. 
+<pre><code> wget -P annotation/ "https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/gencode.v24.protein.coding.non.redundant.TSS.bed"</code></pre>
 
 Convert bigBed files to BED files:
 
@@ -73,6 +90,45 @@ Convert bigBed files to BED files:
 while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed
 done</code></pre>
+
+
+<pre><code> cut -f-2 analyses/bigBed.peaks.ids.txt |\
+while read filename tissue; do 
+  bedtools intersect -wa -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.non.redundant.TSS.bed |\
+  sort -u > analyses/promoters.peaks."$tissue".ATAC-seq.bed
+done </code></pre>
+
+<pre><code>cut -f2 analyses/bigBed.peaks.ids.txt |\
+while read tissue; do
+  wc -l analyses/promoters.peaks."$tissue".ATAC-seq.bed
+done</code></pre>
+
+The results of genes with peaks at the promoter region in each tissue:
+
+* **Sigmoid Colon:** 47871 analyses/promoters.peaks.sigmoid_colon.ATAC-seq.bed 
+
+* **Stomach** 44749 analyses/promoters.peaks.stomach.ATAC-seq.bed
+
+### 2) The number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions)
+Intersection of the outer peaks:
+
+<pre><code> cut -f-2 analyses/bigBed.peaks.ids.txt |\
+while read filename tissue; do 
+  bedtools intersect -v -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene.body.bed |\
+  sort -u > analyses/non.gene.peaks."$tissue".ATAC-seq.bed
+done </code></pre>
+
+<pre><code>cut -f2 analyses/bigBed.peaks.ids.txt |\
+while read tissue; do
+  wc -l analyses/non.gene.peaks."$tissue".ATAC-seq.bed
+done</code></pre>
+
+Results of the outer peaks: 
+
+* **Sigmoind Colon:** 37035 analyses/non.gene.peaks.sigmoid_colon.ATAC-seq.bed
+* **Stomach:** 34537 analyses/non.gene.peaks.stomach.ATAC-seq.bed
+
+
 
 
 
