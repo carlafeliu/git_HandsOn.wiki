@@ -97,17 +97,8 @@ Result: 15589 peaks
 
 <pre><code> mkdir chr1 </code></pre>
 
-Select the peaks of chromosome 1 for Sigmoid Colon
+* Select the peaks found in chromosome1 for sigmoid tissue.
 
-<pre><code>
-grep -F “chr1” analyses/peaks.analyses/genes.peaks.overlap.sigmoid_colon.txt |\ 
-awk 'BEGIN{FS=OFS="\t"} {print $4,$2}’ > analyses/peaks.analyses/regulatory.elements.starts.sigmoid_colon.tsv
-
-wc -l regulatory.elements.starts.sigmoid_colon.tsv ## Result: 10734 peaks
-
-
-
-## Select the peaks found in chr1 for sigmoid tissue.
 <pre><code>grep -w chr1 data/total_sigmoid.bed |\
 awk '{print $4 "\t" $2}' > chr1/regulatory.elements.sigmoid.starts.tsv
 
@@ -115,19 +106,20 @@ wc -l chr1/regulatory.elements.sigmoid.starts.tsv</code></pre>
 
 Results: 1521 regulatory elements on chr1 in sigmoid colon tissue
 
-## Select the peaks found in chr1 for stomach tissue.
-<pre><code>grep -w chr1 data/total_stomach.bed |\
+* Select the peaks found in chr1 for stomach tissue.
+
+<pre><code> grep -w chr1 data/total_stomach.bed |\
 awk '{print $4 "\t" $2}' > chr1/regulatory.elements.stomach.starts.tsv
 
-wc -l chr1/regulatory.elements.stomach.starts.tsv</code></pre>
+wc -l chr1/regulatory.elements.stomach.starts.tsv </code></pre>
 
 Results: 987 regulatory elements on chr1 in stomach tissue
 
 # Task 4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates that you generated, prepare a tab-separated file called gene-starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column. 
 
-<pre><code> grep -w chr1 ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed| awk 'BEGIN{FS=OFS="\t"}{if ($6=="+"){start=$2} else {start=$3}; print $4, start}' > gene.start.tsv
+<pre><code> grep -w chr1 ../ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed| awk 'BEGIN{FS=OFS="\t"}{if ($6=="+"){start=$2} else {start=$3}; print $4, start}' > gene.start.tsv </code></pre>
 
-head gene.start.tsv</code></pre>
+<pre><code>head gene.start.tsv </code></pre>
 
 Results:
 ENSG00000186092.4	69090
@@ -154,11 +146,10 @@ This script takes as input two distinct arguments: 1) --input corresponds to the
 
 To make sure your script is working fine, run the following command:
 
-<pre><code>python ../bin/get.distance.py --input gene.starts.tsv --start 980000</code></pre>
+<pre><code>python ../bin/get.distance.py --input gene.start.tsv --start 980000</code></pre>
 
 ESCRIURE QUE HEM AFEGIT A L'SCRIPT
 
-Result:
 
 # Task 6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point.
 
