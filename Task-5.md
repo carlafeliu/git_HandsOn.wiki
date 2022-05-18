@@ -161,26 +161,25 @@ done</code></pre>
 
 Open R:
 
-<pre><code> R </code></pre>
+<pre><code> R
 
-<pre><code>sigmoid_colon.Distances <- read.table("chr1/regulatory.elements.sigmoid.genes.distances.tsv", sep="\t")
+sigmoid_colon.Distances<-read.table("chr1/regulatory.elements.sigmoid.genes.distances.tsv", sep="\t")
 
-stomach.Distances <- read.table("chr1/regulatory.elements.stomach.genes.distances.tsv", sep="\t")</code></pre>
+stomach.Distances<-read.table("chr1/regulatory.elements.stomach.genes.distances.tsv", sep="\t")</code></pre>
 
 * For sigmoid colon:
 
 <pre><code>mean <- mean(sigmoid_colon.Distances[,2])
-mean</code></pre>
+mean
 
-<pre><code>median <- median(sigmoid_colon.Distances[,2])
+median <- median(sigmoid_colon.Distances[,2])
 median </code></pre>
 
 * For stomach:
 
 <pre><code>mean <- mean(stomach.Distances[,2])
-mean</code></pre> 
+mean
 
-<pre><code> 
 median <- median(stomach.Distances[,2])
 median</code></pre>
 
