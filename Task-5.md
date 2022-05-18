@@ -149,15 +149,15 @@ To make sure your script is working fine, run the following command:
 <pre><code>python ../bin/get.distance.py --input gene.start.tsv --start 980000</code></pre>
 
 Adding in the script code:
-
+<pre><code>
 for line in open_input.readlines(): # for each line in the input file
-	gene, y = line.strip().split('\t') # split the line into two columns based on a tab
-	position = int(y)
-	diffabs = abs(position - enhancer_start)
-	if diffabs < x:
-		x = diffabs
-		selectedGene = gene
-		selectedGeneStart = position
+	gene, y = line.strip().split('\t') # split the line into two columns based on a tab 
+	position = int(y) 
+	diffabs = abs(position - enhancer_start) 
+	if diffabs < x: 
+		x = diffabs 
+		selectedGene = gene 
+		selectedGeneStart = position </code></pre>
 
 # Task 6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point.
 
@@ -168,28 +168,28 @@ for line in open_input.readlines(): # for each line in the input file
 done</code></pre>
 
 # Task 7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv
-
 Open R:
 
-<pre><code> R
+<pre><code> 
+R
 
-sigmoid_colon.Distances<-read.table("chr1/regulatory.elements.sigmoid.genes.distances.tsv", sep="\t")
+sigmoid_colon.Distances=read.table("chr1/regulatory.elements.sigmoid.genes.distances.tsv", sep="\t")
 
-stomach.Distances<-read.table("chr1/regulatory.elements.stomach.genes.distances.tsv", sep="\t")</code></pre>
+stomach.Distances=read.table("chr1/regulatory.elements.stomach.genes.distances.tsv", sep="\t")</code></pre>
 
 * For sigmoid colon:
 
-<pre><code>mean <- mean(sigmoid_colon.Distances[,2])
+<pre><code>mean=mean(sigmoid_colon.Distances[,2])
 mean
 
-median <- median(sigmoid_colon.Distances[,2])
+median=median(sigmoid_colon.Distances[,2])
 median </code></pre>
 
 * For stomach:
 
-<pre><code>mean <- mean(stomach.Distances[,2])
+<pre><code>mean=mean(stomach.Distances[,2])
 mean
 
-median <- median(stomach.Distances[,2])
+median=median(stomach.Distances[,2])
 median</code></pre>
 
