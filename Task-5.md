@@ -148,43 +148,39 @@ To make sure your script is working fine, run the following command:
 
 <pre><code>python ../bin/get.distance.py --input gene.start.tsv --start 980000</code></pre>
 
-ESCRIURE QUE HEM AFEGIT A L'SCRIPT
-
 
 # Task 6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point.
 
-
-<pre><code>for tissue in stomach sigmoid_colon; do cat chr1/regulatory.elements.$tissue.starts.tsv |\
-while read element start; do python ../bin/get.distance.py --input analyses/gene.starts.tsv --start $start done > analyses/peaks.analyses/regulatoryElements.genes.distances.$tissue.tsv 
+<pre><code> for tissue in stomach sigmoid; do
+  cat chr1/regulatory.elements."$tissue".starts.tsv | while read element start; do 
+   python ../bin/get.distance.py --input gene.start.tsv --start "$start"
+  done > chr1/regulatory.elements."$tissue".genes.distances.tsv
 done</code></pre>
 
 # Task 7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv
 
 Open R:
+
 <pre><code> R </code></pre>
 
-<pre><code>sigmoid_colon.Distances <- read.table("analyses/peaks.analyses/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")
+<pre><code>sigmoid_colon.Distances <- read.table("chr1/regulatory.elements.sigmoid.genes.distances.tsv", sep="\t")
 
-stomach.Distances <- read.table(""analyses/peaks.analyses/regulatoryElements.genes.distances.stomach.tsv", sep="\t")</code></pre>
+stomach.Distances <- read.table("chr1/regulatory.elements.stomach.genes.distances.tsv", sep="\t")</code></pre>
 
 * For sigmoid colon:
 
 <pre><code>mean <- mean(sigmoid_colon.Distances[,2])
 mean</code></pre>
-Result:
 
 <pre><code>median <- median(sigmoid_colon.Distances[,2])
-median</code></pre>
+median </code></pre>
 
 * For stomach:
 
 <pre><code>mean <- mean(stomach.Distances[,2])
 mean</code></pre> 
 
-Result: 
-
-<pre><code>median <- median(stomach.Distances[,2])
+<pre><code> 
+median <- median(stomach.Distances[,2])
 median</code></pre>
-
-Result:
 
