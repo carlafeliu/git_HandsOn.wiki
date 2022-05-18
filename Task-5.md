@@ -148,6 +148,16 @@ To make sure your script is working fine, run the following command:
 
 <pre><code>python ../bin/get.distance.py --input gene.start.tsv --start 980000</code></pre>
 
+Adding in the script code:
+
+for line in open_input.readlines(): # for each line in the input file
+	gene, y = line.strip().split('\t') # split the line into two columns based on a tab
+	position = int(y)
+	diffabs = abs(position - enhancer_start)
+	if diffabs < x:
+		x = diffabs
+		selectedGene = gene
+		selectedGeneStart = position
 
 # Task 6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. Use the command below as a starting point.
 
